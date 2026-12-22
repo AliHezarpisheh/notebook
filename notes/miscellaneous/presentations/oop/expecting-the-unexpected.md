@@ -13,8 +13,8 @@
 
 ## What Exceptions are and How We Can Signal an Exceptional Situation
 
-While software can be highly predictable, its runtime context can produce
-unexpected inputs and situations. Some of these unexpected behavior are:
+While software can be highly predictable, its runtime context can produce unexpected
+inputs and situations. Some of these unexpected behavior are:
 
 - Third-party devices failure
 - Network unreliability
@@ -23,9 +23,9 @@ unexpected inputs and situations. Some of these unexpected behavior are:
 
 How do we handle these unexpected situations? There are two broad approaches:
 
-1. Return a recognizable error-signaling value, like `None` or `1`. This is what
-   the linux kernel does. The application can then use other library functions to
-   retrieve details of the error..
+1. Return a recognizable error-signaling value, like `None` or `1`. This is what the
+   linux kernel does. The application can then use other library functions to retrieve
+   details of the error..
 2. Interrupt the normal, sequential execution of statements and divert to statements
    that handle the exceptions.
 
@@ -59,9 +59,8 @@ except RuntimeError as error:
     print("Linux linux_interaction() function wasn't executed.")
 ```
 
-The first matching `except` clause is executed, so we should handle
-specific exceptions first, then handle all remaining exceptions as a more general case
-after those.
+The first matching `except` clause is executed, so we should handle specific exceptions
+first, then handle all remaining exceptions as a more general case after those.
 
 We can store the exception object inside a variable using `as` keyword, as you see in
 the previous example.
@@ -69,16 +68,16 @@ the previous example.
 ### `else` and `finally`
 
 There are two keywords that can be used alongside `try...except` clause: `else` and
-`finally`. The `else` block is executed if no exception occurs. The `finally` block
-is executed regardless of wether an exception occurred.
+`finally`. The `else` block is executed if no exception occurs. The `finally` block is
+executed regardless of wether an exception occurred.
 
 For the most part, we often use context managers instead of exception blocks as a
 cleaner way to implement a finalization that occurs wether or not an exception occurred
 through the process.
 
 > 💡 The idea is to encapsulate responsibility for finalization in the context manager.
-> Mixing the code and finalization logic in a `finally` clause can be confusing for
-> the folks reading the code, especially when the `finally` clause follows a `return`
+> Mixing the code and finalization logic in a `finally` clause can be confusing for the
+> folks reading the code, especially when the `finally` clause follows a `return`
 > statement.
 
 To repeat: when handling different exceptions, order from the most specific subclasses
@@ -100,13 +99,13 @@ except (ValueError, TypeError) as err:
 
 ### Re-raising the Last Exception
 
-By using bare `raise` statement, with no arguments, inside an `except` block, python interpreter will
-re-raise the caught exception.
+By using bare `raise` statement, with no arguments, inside an `except` block, python
+interpreter will re-raise the caught exception.
 
 ### Chaining Exceptions
 
-Use the `from` keyword to set the `__cause__` attribute of the new exception to the original
-exception. This way, the original traceback and cause won't loss.
+Use the `from` keyword to set the `__cause__` attribute of the new exception to the
+original exception. This way, the original traceback and cause won't loss.
 
 ```py
 try:
@@ -125,23 +124,22 @@ make the application impossible to crash when it's misbehaving.
 
 We can partitions exceptions into roughly four categories:
 
-- The first category is what I call *language-related errors*. These are the
-  exceptions indicating that something is clearly wrong in our code. **SyntaxError** and
+- The first category is what I call *language-related errors*. These are the exceptions
+  indicating that something is clearly wrong in our code. **SyntaxError** and
   **NameError** belongs to this category.
 - Sometimes an exception indicates that something went wrong in the python runtime.
   **RuntimeError** belongs to this category.
 - Some exceptions are *design problems*. We may fail to account for an edge case
-  properly. For example, if we want compute the average of an empty list, we run
-  into **ZeroDivisionError**. When a *design problem error* occurs, we should handle our
-  program logic and design in such way that the exception cannot occur. If it can
-  not be prevented, the exception should clearly inform the developer about the invalid
-  state.
-- The bulk of exceptions arise near the program's interface. Any external actor, such
-  as the end user, the operating system, or the network, can cause problems that lead to exceptions
-  in our program. This category divides into two sub-groups:
+  properly. For example, if we want compute the average of an empty list, we run into
+  **ZeroDivisionError**. When a *design problem error* occurs, we should handle our
+  program logic and design in such way that the exception cannot occur. If it can not be
+  prevented, the exception should clearly inform the developer about the invalid state.
+- The bulk of exceptions arise near the program's interface. Any external actor, such as
+  the end user, the operating system, or the network, can cause problems that lead to
+  exceptions in our program. This category divides into two sub-groups:
   - External objects in an unusual or anticipated state; like a file that isn't found or
-    basically any malformed user input can be included in this group. **OSError** belongs
-    to this sub-group.
+    basically any malformed user input can be included in this group. **OSError**
+    belongs to this sub-group.
   - Unexpected behavior of other components of the computer system. A computer system
     has many interconnected components, and any of them can misbehave. For example, an
     IoT device may behave differently in harsh conditions if one of its sensors stops
@@ -167,8 +165,8 @@ There are only three built-in exception classes that derive directly from the
   cleanup. `generator.close()` injects `GeneratorExit` at the generator's suspension
   point.
 
-We don't want these three exceptions caught in a normal `except Exception` clause, this is
-why they derive directly from `BaseException`.
+We don't want these three exceptions caught in a normal `except Exception` clause, this
+is why they derive directly from `BaseException`.
 
 ```mermaid
 classDiagram
@@ -201,12 +199,13 @@ classDiagram
 
 ## Custom Exceptions
 
-Sometimes we want to raise our own exception if none of the built-in
-exceptions are suitable. **When we introduce a new exception, it must be because there
-will be distinct processing in a handler**.
+Sometimes we want to raise our own exception if none of the built-in exceptions are
+suitable. **When we introduce a new exception, it must be because there will be distinct
+processing in a handler**.
 
 For cases that you should use built-in exception types, use the built-in ones, there is
-no need to define an exception that handle exactly like `ValueError`, just use `ValueError`.
+no need to define an exception that handle exactly like `ValueError`, just use
+`ValueError`.
 
 The name of the custom exception should communicate what went wrong. We can provide
 arbitrary arguments in the initializer to include additional information.
@@ -215,8 +214,8 @@ All we need to do is to inherit from `Exception` or one of its subclasses. We ca
 course, extend `BaseException` directly, but this means we're inventing new ways of
 stopping a running program. Some examples of custom exceptions:
 
-- `WithdrawalError`: For example, it could be raised when the user doesn't have
-  enough credit.
+- `WithdrawalError`: For example, it could be raised when the user doesn't have enough
+  credit.
 - `FirmwareUpdateError`: When the firmware update interrupts with an error.
 - `UserDoesNotExistError`: When a specified user does not exist within the system.
 
@@ -238,9 +237,9 @@ class WithdrawalError(ValueError):
         return self.amount - self.balance
 ```
 
-> 🔢 We should use `decimal` library when working with fixed number of decimal places
-> and exquisitely complex rounding rules that assume exact decimal arithmetic, instead
-> of default `int` or `float`.
+> 🔢 We should use `decimal` library when working with fixed number of decimal places and
+> exquisitely complex rounding rules that assume exact decimal arithmetic, instead of
+> default `int` or `float`.
 
 This exception can be handled like (we assume `payment_service.checkout` will raise
 `WithdrawalError` if the amount is bigger than balance):
@@ -267,20 +266,20 @@ users of your code:
 
 - The exception should clearly describe what went on.
 - The client programmer should easily see how to fix the error.
-- The handling should be distinct from other exceptions. If the handling is the same
-  as an existing exception, reusing the existing exception is the best.
+- The handling should be distinct from other exceptions. If the handling is the same as
+  an existing exception, reusing the existing exception is the best.
 
 ## Handling Exceptions at the Right Level of Abstraction
 
-A common pattern I've noticed in codebases is raising http exceptions in the wrong layers
-of the application (e.g. in the method of a model). I want to highlight why this approach
-isn't ideal and offer a better solution for developers.
+A common pattern I've noticed in codebases is raising http exceptions in the wrong
+layers of the application (e.g. in the method of a model). I want to highlight why this
+approach isn't ideal and offer a better solution for developers.
 
 The problem is that our non-HTTP layers should not be concerned with http exceptions. In
-such a case, you are creating a coupling between non-HTTP-related logic and HTTP concerns.
-Imagine making a telegram bot alongside your web service. You would have to catch the
-HTTP-related exception in your Telegram view and either re-raise a new exception or
-handle it inappropriately.
+such a case, you are creating a coupling between non-HTTP-related logic and HTTP
+concerns. Imagine making a telegram bot alongside your web service. You would have to
+catch the HTTP-related exception in your Telegram view and either re-raise a new
+exception or handle it inappropriately.
 
 ```py
 from fastapi import HTTPException
